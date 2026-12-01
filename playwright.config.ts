@@ -3,9 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 const authFile = 'playwright/.auth/aluno.json';
 
 /**
- * Configuração com Project Dependencies:
- * 1) O projeto "setup" executa o login uma única vez e grava o storageState.
- * 2) O projeto "chromium" depende do "setup" e já inicia autenticado.
+ * Configuração multi-browser e mobile:
+ * Executa a mesma suíte em Chromium, Firefox, WebKit e emulação de iPhone 13.
  */
 export default defineConfig({
   testDir: './tests',
@@ -27,6 +26,30 @@ export default defineConfig({
       dependencies: ['setup'],
       use: {
         ...devices['Desktop Chrome'],
+        storageState: authFile,
+      },
+    },
+    {
+      name: 'firefox',
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Firefox'],
+        storageState: authFile,
+      },
+    },
+    {
+      name: 'webkit',
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Safari'],
+        storageState: authFile,
+      },
+    },
+    {
+      name: 'mobile-safari',
+      dependencies: ['setup'],
+      use: {
+        ...devices['iPhone 13'],
         storageState: authFile,
       },
     },
