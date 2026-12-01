@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechStore — Loja Virtual de Tecnologia</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" data-nav="/">
+          <span class="brand-mark" aria-hidden="true">TS</span>
+          <span>TechStore</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegação principal">
+          <a href="/" class="nav-link" data-nav="/">Catálogo</a>
+          <a href="/conta" class="nav-link" data-nav="/conta">Meus Pedidos</a>
+          <span id="desktop-auth-slot"></span>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="cart-button"
+            class="btn btn-outline cart-btn"
+            aria-label="Abrir carrinho"
+          >
+            <span>Carrinho</span>
+            <span id="cart-badge" class="badge-count" aria-live="polite">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-button"
+            class="btn btn-outline mobile-menu-btn"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            ☰ Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Menu mobile" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="/" class="nav-link" data-nav="/">Catálogo</a>
+          <a href="/conta" class="nav-link" data-nav="/conta">Meus Pedidos</a>
+          <div id="mobile-auth-slot"></div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="app-root" class="container main-content">
+      <!-- Conteúdo renderizado dinamicamente pelo app.js -->
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>TechStore &copy; 2026 — Aplicação local didática para a oficina de Playwright.</p>
+      </div>
+    </footer>
+
+    <!-- Modal / Drawer do Carrinho -->
+    <div id="cart-backdrop" class="modal-backdrop" hidden>
+      <section
+        id="cart-dialog"
+        class="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carrinho de compras"
+      >
+        <div class="cart-header">
+          <h2>Carrinho de compras</h2>
+          <button type="button" id="close-cart-button" class="btn btn-ghost" aria-label="Fechar carrinho">
+            ✕
+          </button>
+        </div>
+
+        <div id="cart-body" class="cart-body"></div>
+
+        <div id="cart-feedback" class="cart-feedback"></div>
+
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cart-total">R$ 0,00</strong>
+          </div>
+          <button type="button" id="checkout-button" class="btn btn-primary btn-full">
+            Finalizar compra
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "techstore-playwright",
+  "version": "1.0.0",
+  "description": "Aplicação demo TechStore e suíte progressiva da oficina prática de Playwright",
+  "private": true,
+  "scripts": {
+    "dev": "node app/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
