@@ -1,8 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const authFile = 'playwright/.auth/aluno.json';
+
 /**
- * Configuração inicial do Playwright para a TechStore.
- * O bloco webServer garante que a aplicação suba automaticamente antes dos testes.
+ * Configuração com Project Dependencies:
+ * 1) O projeto "setup" executa o login uma única vez e grava o storageState.
+ * 2) O projeto "chromium" depende do "setup" e já inicia autenticado.
  */
 export default defineConfig({
   testDir: './tests',
@@ -11,19 +14,24 @@ export default defineConfig({
 
   use: {
     baseURL: 'http://localhost:3000',
-    // Captura o Trace automaticamente caso algum teste precise de retry
     trace: 'on-first-retry',
   },
 
-  // Apenas Chromium ativo nesta etapa para manter o feedback instantâneo no hands-on
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: authFile,
+      },
     },
   ],
 
-  // Sobe a TechStore automaticamente antes da suíte e reaproveita se já estiver rodando localmente
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:3000/api/health',
