@@ -1,0 +1,44 @@
+name: Playwright E2E — TechStore
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  e2e:
+    name: Testes E2E (Chromium)
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Instalar dependências do projeto
+        run: npm ci
+
+      - name: Instalar navegador Chromium e dependências do sistema
+        run: npx playwright install --with-deps chromium
+
+      - name: Executar suíte Playwright
+        # Ignora @demo-falha (falha proposital da oficina) e @visual (depende de snapshot Linux).
+        # Dica de escala: para dividir uma suíte grande em paralelo no CI, adicione matrix + --shard=1/2 e --shard=2/2.
+        run: npx playwright test --project=chromium --grep-invert "@demo-falha|@visual"
+
+      - name: Publicar relatório HTML e artefatos de diagnóstico
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-e-evidencias
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

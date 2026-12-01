@@ -3,17 +3,23 @@ import { defineConfig, devices } from '@playwright/test';
 const authFile = 'playwright/.auth/aluno.json';
 
 /**
- * Configuração multi-browser e mobile:
- * Executa a mesma suíte em Chromium, Firefox, WebKit e emulação de iPhone 13.
+ * Configuração final pronta para produção e CI/CD:
+ * - Impede test.only esquecido no CI (forbidOnly)
+ * - Retentativas automáticas no CI com coleta de trace e screenshot apenas em falhas
+ * - Multi-browser + emulação mobile com autenticação reaproveitada via storageState
  */
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
-  reporter: 'html',
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'html',
 
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
   },
 
   projects: [
