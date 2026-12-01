@@ -4,9 +4,16 @@
   "description": "Aplicação demo TechStore e suíte progressiva da oficina prática de Playwright",
   "private": true,
   "scripts": {
-    "dev": "node app/server.js"
+    "dev": "node app/server.js",
+    "test:e2e": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
   }
 }
