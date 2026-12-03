@@ -1,52 +1,59 @@
 # TechStore — Oficina Prática de Automação com Playwright
 
-Repositório didático e autossuficiente criado para uma **oficina presencial de 2 horas sobre Playwright**.
+Repositório completo, autossuficiente e didático para uma **oficina presencial de 2 horas sobre Playwright**.
 
-A aplicação demo (**TechStore**) roda 100% localmente com Node.js puro (sem banco de dados externo, Docker ou internet durante as demonstrações) e serve como base para as **7 branches progressivas** da apresentação.
+A aplicação demo (**TechStore**) roda 100% localmente com Node.js puro (sem banco de dados externo, Docker ou dependência de internet durante as demos), e o Playwright sobe o servidor automaticamente via `webServer`.
 
 ## Pré-requisitos
 
 - **Node.js 18+** (recomendado 20+)
 - **Git**
 
-## Rodando a TechStore localmente
+## Instalação rápida (branches `01` a `06`)
 
 ```bash
-npm run dev
+npm install
+npx playwright install chromium
 ```
 
-Acesse: [http://localhost:3000](http://localhost:3000)
+> Para testar também Firefox, WebKit e Mobile Safari na branch `05` ou `06`, rode `npx playwright install`.
 
-### Credenciais demo de acesso
+---
+
+## Guia Completo de Comandos
+
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Sobe a **TechStore** manualmente em `http://localhost:3000` |
+| `npm run test:e2e` | Executa a suíte do Playwright |
+| `npx playwright test --project=chromium --grep-invert "@demo-falha\|@visual"` | Executa todos os testes verdes no Chromium (padrão rápido / CI) |
+| `npm run test:ui` | Abre o **UI Mode** interativo do Playwright |
+| `npx playwright test --grep @demo-falha --trace on` | Executa a demo de falha proposital gerando `trace.zip` |
+| `npm run test:report` | Abre o último relatório HTML gerado |
+| `npx playwright test --grep @visual --update-snapshots --project=chromium` | Gera/atualiza o snapshot de regressão visual |
+| `npm run extra:pdf` | Exporta o catálogo da TechStore em PDF (`artifacts/catalogo-techstore.pdf`) |
+| `npm run extra:monitor` | Executa monitoramento sintético com medição de SLA (< 3s) |
+
+### Credenciais demo da TechStore
 - **E-mail:** `aluno@techstore.dev`
 - **Senha:** `playwright123`
-
-### Endpoints úteis da aplicação
-- `GET /api/health` — verificação de saúde (`{ status: "ok" }`)
-- `GET /api/products?q=...` — catálogo e busca de produtos
-- `POST /api/products` — criação de produto temporário em memória (usado nos testes híbridos)
-- `GET /api/shipping?cep=...` — simulação de frete expresso com latência realista (~1200ms)
-- `POST /api/login` / `POST /api/checkout` / `GET /api/orders` — fluxo autenticado de compra
-- `POST /api/reset` — restaura o catálogo e os pedidos para o estado inicial
 
 ---
 
 ## Mapa das 7 Branches da Oficina
 
-Cada branch representa um marco pronto da apresentação:
+| # | Branch | Foco na Apresentação | Principais Arquivos |
+| :-: | :--- | :--- | :--- |
+| 1 | `main` | Ponto de partida (sem Playwright) | `app/server.js`, `app/public/*` |
+| 2 | `01-setup-primeiro-teste` | Setup + Primeiro Teste (Hands-on) | `playwright.config.ts`, `tests/01-busca-produto.spec.ts` |
+| 3 | `02-locators-resiliencia` | Auto-Waiting, Locators Semânticos e Trace Viewer | `tests/02-resiliencia-autowait.spec.ts`, `tests/02-demo-falha-trace.spec.ts` |
+| 4 | `03-fluxo-e2e-auth` | Jornada E2E + `storageState` + Page Object | `tests/auth.setup.ts`, `tests/pages/LojaPage.ts`, `tests/03-jornada-compra.spec.ts` |
+| 5 | `04-mock-rede-e-api` | `page.route` + Testes Híbridos (API + UI) | `tests/04-mocking-cenarios-erro.spec.ts`, `tests/04-teste-hibrido-api-ui.spec.ts` |
+| 6 | `05-cross-browser-mobile-e-extras` | Multi-Browser, Mobile, Visual e Além de Testes | `tests/05-mobile-responsivo.spec.ts`, `tests/05-regressao-visual.spec.ts`, `scripts/*` |
+| 7 | `06-ci-cd-final` | Produção e CI/CD no GitHub Actions | `.github/workflows/playwright.yml`, `playwright.config.ts` |
 
-| Branch | Etapa da Oficina | O que adiciona |
-| :--- | :--- | :--- |
-| `main` | Ponto de partida | Apenas a aplicação **TechStore** pronta (sem Playwright instalado) |
-| `01-setup-primeiro-teste` | Setup + Primeiro Teste | Instalação do Playwright, `playwright.config.ts` com `webServer` e primeiro teste de busca |
-| `02-locators-resiliencia` | Resiliência e Debugging | Locators orientados ao usuário, auto-waiting com frete lento e demo de falha com Trace Viewer (`@demo-falha`) |
-| `03-fluxo-e2e-auth` | E2E + Autenticação | `storageState` com `auth.setup.ts`, Page Object simples (`LojaPage`) e jornada de compra |
-| `04-mock-rede-e-api` | Rede + Testes Híbridos | Mocking de erro 500 e estado vazio com `page.route` + criação de dados via API (`request`) |
-| `05-cross-browser-mobile-e-extras` | Multi-Browser e Extras | Chromium, Firefox, WebKit, Mobile Safari, regressão visual (`@visual`), geração de PDF e monitoramento sintético |
-| `06-ci-cd-final` | Produção e CI/CD | Workflow completo no GitHub Actions com upload de relatórios e configuração otimizada para CI |
-
-Para navegar entre as etapas durante a oficina:
+Para alternar entre etapas:
 
 ```bash
-git checkout 01-setup-primeiro-teste
+git checkout <nome-da-branch>
 ```

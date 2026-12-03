@@ -7,7 +7,9 @@
     "dev": "node app/server.js",
     "test:e2e": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "extra:pdf": "node scripts/gerar-catalogo-pdf.mjs",
+    "extra:monitor": "node scripts/monitoramento-sintetico.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
